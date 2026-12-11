@@ -2,19 +2,19 @@
   "summary": {
     "provider": "gemini",
     "model": "gemini-3.5-flash-lite",
-    "run_at": "2026-12-11T17:18:08.915Z",
+    "run_at": "2026-12-11T17:55:46.980Z",
     "bills_processed": 3,
     "errors": 0,
     "field_accuracy": "15/15 (100.0%)",
     "bills_fully_correct": 3,
     "latency_ms": {
-      "min": 4667,
-      "median": 9613,
-      "max": 13037
+      "min": 2683,
+      "median": 4746,
+      "max": 9699
     },
-    "total_cost_eur": 0.004082,
-    "avg_cost_eur_per_bill": 0.001361,
-    "cost_per_1000_bills_eur": 1.36
+    "total_cost_eur": 0.004137,
+    "avg_cost_eur_per_bill": 0.001379,
+    "cost_per_1000_bills_eur": 1.38
   },
   "bills": [
     {
@@ -49,15 +49,15 @@
         "supply_number": "high"
       },
       "warnings": [],
-      "latency_ms": 9613,
+      "latency_ms": 9699,
       "tokens": {
         "input": 1903,
-        "output": 330,
+        "output": 331,
         "thinking_included_in_output": 0
       },
-      "cost_usd": 0.001396,
-      "cost_eur": 0.001285,
-      "cost_calculation": "1903 in × $0.3/1M = $0.000571; 330 out × $2.5/1M = $0.000825; σύνολο $0.001396 ÷ 1.0865 $/€ = €0.001285",
+      "cost_usd": 0.001398,
+      "cost_eur": 0.001287,
+      "cost_calculation": "1903 in × $0.3/1M = $0.000571; 331 out × $2.5/1M = $0.000828; σύνολο $0.001398 ÷ 1.0865 $/€ = €0.001287",
       "price_source": "https://ai.google.dev/gemini-api/docs/pricing"
     },
     {
@@ -94,7 +94,7 @@
       "warnings": [
         "Η διεύθυνση παροχής διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14 13561 ΑΓ.ΑΝΑΡΓΥΡΟΙ). Στη φόρμα μπήκε η διεύθυνση παροχής."
       ],
-      "latency_ms": 4667,
+      "latency_ms": 2683,
       "tokens": {
         "input": 1903,
         "output": 335,
@@ -136,16 +136,18 @@
         "city": "medium",
         "supply_number": "high"
       },
-      "warnings": [],
-      "latency_ms": 13037,
+      "warnings": [
+        "Η πόλη συμπληρώθηκε από τα στοιχεία της ΔΟΥ."
+      ],
+      "latency_ms": 4746,
       "tokens": {
         "input": 2435,
-        "output": 360,
+        "output": 383,
         "thinking_included_in_output": 0
       },
-      "cost_usd": 0.001631,
-      "cost_eur": 0.001501,
-      "cost_calculation": "2435 in × $0.3/1M = $0.000731; 360 out × $2.5/1M = $0.000900; σύνολο $0.001631 ÷ 1.0865 $/€ = €0.001501",
+      "cost_usd": 0.001688,
+      "cost_eur": 0.001554,
+      "cost_calculation": "2435 in × $0.3/1M = $0.000731; 383 out × $2.5/1M = $0.000958; σύνολο $0.001688 ÷ 1.0865 $/€ = €0.001554",
       "price_source": "https://ai.google.dev/gemini-api/docs/pricing"
     }
   ]
