@@ -1,0 +1,55 @@
+Copyright (c) 2026 Βασίλειος Βαρβέρογλου (Vasileios Varveroglou). Με την επιφύλαξη παντός δικαιώματος.
+
+ΑΔΕΙΑ ΧΡΗΣΗΣ ΜΟΝΟ ΓΙΑ ΑΞΙΟΛΟΓΗΣΗ
+
+1. Ο κώδικας, η τεκμηρίωση και τα συνοδευτικά αρχεία αυτού του αποθετηρίου («το Λογισμικό»)
+   δημιουργήθηκαν ως απάντηση σε άσκηση αξιολόγησης υποψηφίου.
+
+2. Επιτρέπεται μόνο η ανάγνωση, η εγκατάσταση και η εκτέλεση του Λογισμικού σε περιβάλλον
+   δοκιμών, αποκλειστικά για την αξιολόγηση της υποψηφιότητας του δημιουργού.
+
+3. Χωρίς προηγούμενη γραπτή συμφωνία με τον δημιουργό απαγορεύεται:
+   α) η χρήση του Λογισμικού ή μέρους του σε παραγωγή ή με πραγματικά δεδομένα πελατών·
+   β) κάθε εμπορική χρήση·
+   γ) η τροποποίηση, η δημιουργία παράγωγων έργων και η ενσωμάτωση σε άλλο λογισμικό·
+   δ) η αναπαραγωγή, η διανομή, η δημοσίευση, η πώληση ή η παραχώρηση σε τρίτους.
+
+4. Η άδεια λήγει μόλις ολοκληρωθεί η αξιολόγηση. Τότε, χωρίς γραπτή συμφωνία, όλα τα αντίγραφα
+   πρέπει να διαγραφούν.
+
+5. Το Λογισμικό παρέχεται «ως έχει», χωρίς καμία εγγύηση. Ο δημιουργός δεν ευθύνεται για ζημία
+   από τη χρήση του.
+
+6. Οι βιβλιοθήκες τρίτων (node_modules, package.json) διέπονται από τις δικές τους άδειες.
+   Τα δείγματα λογαριασμών στο samples/ και η εκφώνηση ανήκουν σε όποιον τα παρείχε.
+
+Για άδεια χρήσης: https://github.com/VarveroglouVasileios
+
+---
+
+Copyright (c) 2026 Vasileios Varveroglou. All rights reserved.
+
+EVALUATION-ONLY LICENSE
+
+1. The code, documentation and accompanying files in this repository (the "Software") were
+   created in response to a candidate assessment.
+
+2. You may only read, install and run the Software in a test environment, solely to evaluate
+   the author's candidacy.
+
+3. Without the author's prior written agreement you may not:
+   a) use the Software, or any part of it, in production or with real customer data;
+   b) use it for any commercial purpose;
+   c) modify it, create derivative works, or incorporate it into other software;
+   d) copy, distribute, publish, sell or sublicense it to third parties.
+
+4. This permission ends when the evaluation is complete. Without a written agreement, all
+   copies must then be deleted.
+
+5. The Software is provided "as is", without warranty of any kind. The author is not liable
+   for any damage arising from its use.
+
+6. Third-party libraries (node_modules, package.json) are covered by their own licenses.
+   The sample bills in samples/ and the assignment text belong to whoever provided them.
+
+For licensing: https://github.com/VarveroglouVasileios
