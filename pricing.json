@@ -1,0 +1,53 @@
+{
+  "_note": "Δημόσιοι τιμοκατάλογοι σε USD ανά 1 εκατ. tokens (standard tier, όχι batch). Ελέγχθηκαν 11/12/2026. Οι τιμές αλλάζουν: ξαναέλεγξε πριν την υποβολή.",
+  "usdPerEur": 1.0865,
+  "usdPerEurSource": "ECB reference rate, Δεκέμβριος 2026 (τελευταία τιμή ~1,0865 $/€)",
+  "models": {
+    "claude-haiku-5-5": {
+      "provider": "anthropic",
+      "inputUsdPerMTok": 0.1,
+      "outputUsdPerMTok": 0.5,
+      "note": "Τιμή για prompts έως 100.000 tokens (εδώ ~2-6k).",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    "claude-sonnet-5-5": {
+      "provider": "anthropic",
+      "inputUsdPerMTok": 2.0,
+      "outputUsdPerMTok": 10.0,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    "gemini-3.5-flash-lite": {
+      "provider": "gemini",
+      "inputUsdPerMTok": 0.3,
+      "outputUsdPerMTok": 2.5,
+      "note": "Το output περιλαμβάνει και τα thinking tokens (προεπιλογή: minimal). Το gemini-2.5-flash δεν διατίθεται πλέον σε νέους λογαριασμούς.",
+      "source": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    "gemini-3.1-flash-lite": {
+      "provider": "gemini",
+      "inputUsdPerMTok": 0.25,
+      "outputUsdPerMTok": 1.5,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    "gemini-2.5-flash": {
+      "provider": "gemini",
+      "inputUsdPerMTok": 0.3,
+      "outputUsdPerMTok": 2.5,
+      "note": "Το output περιλαμβάνει και τα thinking tokens.",
+      "source": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    "gemini-2.5-flash-lite": {
+      "provider": "gemini",
+      "inputUsdPerMTok": 0.1,
+      "outputUsdPerMTok": 0.4,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    "qwen/qwen3.8-27b": {
+      "provider": "groq",
+      "inputUsdPerMTok": 0.8,
+      "outputUsdPerMTok": 4.0,
+      "note": "Κάθε εικόνα (σελίδα) χρεώνεται 2.048 tokens εισόδου. Έως 3 εικόνες ανά αίτημα.",
+      "source": "https://console.groq.com/docs/model/qwen/qwen3.8-27b"
+    }
+  }
+}

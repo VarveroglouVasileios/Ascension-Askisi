@@ -1,0 +1,152 @@
+{
+  "summary": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "run_at": "2026-12-11T17:18:08.915Z",
+    "bills_processed": 3,
+    "errors": 0,
+    "field_accuracy": "15/15 (100.0%)",
+    "bills_fully_correct": 3,
+    "latency_ms": {
+      "min": 4667,
+      "median": 9613,
+      "max": 13037
+    },
+    "total_cost_eur": 0.004082,
+    "avg_cost_eur_per_bill": 0.001361,
+    "cost_per_1000_bills_eur": 1.36
+  },
+  "bills": [
+    {
+      "file": "logariasmos_1.pdf",
+      "run": 1,
+      "fields": {
+        "holder_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "street": "ΛΕΥΚΑΔΟΣ 27",
+        "postal_code": "11362",
+        "city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6"
+      },
+      "expected": {
+        "holder_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "street": "ΛΕΥΚΑΔΟΣ 27",
+        "postal_code": "11362",
+        "city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6"
+      },
+      "correct": {
+        "holder_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "confidence": {
+        "holder_name": "high",
+        "street": "high",
+        "postal_code": "high",
+        "city": "high",
+        "supply_number": "high"
+      },
+      "warnings": [],
+      "latency_ms": 9613,
+      "tokens": {
+        "input": 1903,
+        "output": 330,
+        "thinking_included_in_output": 0
+      },
+      "cost_usd": 0.001396,
+      "cost_eur": 0.001285,
+      "cost_calculation": "1903 in × $0.3/1M = $0.000571; 330 out × $2.5/1M = $0.000825; σύνολο $0.001396 ÷ 1.0865 $/€ = €0.001285",
+      "price_source": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+      "file": "logariasmos_2.pdf",
+      "run": 1,
+      "fields": {
+        "holder_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "street": "ΣΜΥΡΝΗΣ 22",
+        "postal_code": "13561",
+        "city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1 07214837-09"
+      },
+      "expected": {
+        "holder_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "street": "ΣΜΥΡΝΗΣ 22",
+        "postal_code": "13561",
+        "city": "ΑΓ. ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1 07214837-09"
+      },
+      "correct": {
+        "holder_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "confidence": {
+        "holder_name": "high",
+        "street": "high",
+        "postal_code": "high",
+        "city": "high",
+        "supply_number": "high"
+      },
+      "warnings": [
+        "Η διεύθυνση παροχής διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14 13561 ΑΓ.ΑΝΑΡΓΥΡΟΙ). Στη φόρμα μπήκε η διεύθυνση παροχής."
+      ],
+      "latency_ms": 4667,
+      "tokens": {
+        "input": 1903,
+        "output": 335,
+        "thinking_included_in_output": 0
+      },
+      "cost_usd": 0.001408,
+      "cost_eur": 0.001296,
+      "cost_calculation": "1903 in × $0.3/1M = $0.000571; 335 out × $2.5/1M = $0.000838; σύνολο $0.001408 ÷ 1.0865 $/€ = €0.001296",
+      "price_source": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+      "file": "logariasmos_3.pdf",
+      "run": 1,
+      "fields": {
+        "holder_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "postal_code": "55134",
+        "city": "ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "2 21849307-02 5"
+      },
+      "expected": {
+        "holder_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "postal_code": "55134",
+        "city": "ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "2 21849307-02 5"
+      },
+      "correct": {
+        "holder_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "confidence": {
+        "holder_name": "high",
+        "street": "high",
+        "postal_code": "high",
+        "city": "medium",
+        "supply_number": "high"
+      },
+      "warnings": [],
+      "latency_ms": 13037,
+      "tokens": {
+        "input": 2435,
+        "output": 360,
+        "thinking_included_in_output": 0
+      },
+      "cost_usd": 0.001631,
+      "cost_eur": 0.001501,
+      "cost_calculation": "2435 in × $0.3/1M = $0.000731; 360 out × $2.5/1M = $0.000900; σύνολο $0.001631 ÷ 1.0865 $/€ = €0.001501",
+      "price_source": "https://ai.google.dev/gemini-api/docs/pricing"
+    }
+  ]
+}

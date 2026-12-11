@@ -1,0 +1,16 @@
+node_modules
+dist
+web/dist
+data/*.jsonl
+.DS_Store
+
+# Μυστικά: ποτέ στο git
+.env
+.env.*
+!.env.example
+
+# Αντίγραφα του VS Code Local History (περιέχουν και το .env)
+.history/
+
+# Πρόχειρα
+_to_delete/

@@ -1,0 +1,155 @@
+{
+  "summary": {
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "run_at": "2026-12-11T17:19:44.915Z",
+    "bills_processed": 3,
+    "errors": 0,
+    "field_accuracy": "15/15 (100.0%)",
+    "bills_fully_correct": 3,
+    "latency_ms": {
+      "min": 2535,
+      "median": 2744,
+      "max": 3114
+    },
+    "total_cost_eur": 0.013709,
+    "avg_cost_eur_per_bill": 0.00457,
+    "cost_per_1000_bills_eur": 4.57
+  },
+  "bills": [
+    {
+      "file": "logariasmos_1.pdf",
+      "run": 1,
+      "fields": {
+        "holder_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "street": "ΛΕΥΚΑΔΟΣ 27",
+        "postal_code": "11362",
+        "city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6"
+      },
+      "expected": {
+        "holder_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "street": "ΛΕΥΚΑΔΟΣ 27",
+        "postal_code": "11362",
+        "city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6"
+      },
+      "correct": {
+        "holder_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "confidence": {
+        "holder_name": "high",
+        "street": "high",
+        "postal_code": "high",
+        "city": "high",
+        "supply_number": "high"
+      },
+      "warnings": [],
+      "latency_ms": 2744,
+      "tokens": {
+        "input": 4440,
+        "output": 310,
+        "thinking_included_in_output": 0
+      },
+      "cost_usd": 0.004792,
+      "cost_eur": 0.00441,
+      "cost_calculation": "4440 in × $0.8/1M = $0.003552; 310 out × $4/1M = $0.001240; σύνολο $0.004792 ÷ 1.0865 $/€ = €0.004410",
+      "price_source": "https://console.groq.com/docs/model/qwen/qwen3.8-27b"
+    },
+    {
+      "file": "logariasmos_2.pdf",
+      "run": 1,
+      "fields": {
+        "holder_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "street": "ΣΜΥΡΝΗΣ 22",
+        "postal_code": "13561",
+        "city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1 07214837-09"
+      },
+      "expected": {
+        "holder_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "street": "ΣΜΥΡΝΗΣ 22",
+        "postal_code": "13561",
+        "city": "ΑΓ. ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1 07214837-09"
+      },
+      "correct": {
+        "holder_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "confidence": {
+        "holder_name": "high",
+        "street": "high",
+        "postal_code": "high",
+        "city": "high",
+        "supply_number": "high"
+      },
+      "warnings": [
+        "Η διεύθυνση παροχής διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14, 13561 ΑΓ.ΑΝΑΡΓΥΡΟΙ). Στη φόρμα μπήκε η διεύθυνση παροχής."
+      ],
+      "latency_ms": 2535,
+      "tokens": {
+        "input": 4440,
+        "output": 331,
+        "thinking_included_in_output": 0
+      },
+      "cost_usd": 0.004876,
+      "cost_eur": 0.004488,
+      "cost_calculation": "4440 in × $0.8/1M = $0.003552; 331 out × $4/1M = $0.001324; σύνολο $0.004876 ÷ 1.0865 $/€ = €0.004488",
+      "price_source": "https://console.groq.com/docs/model/qwen/qwen3.8-27b"
+    },
+    {
+      "file": "logariasmos_3.pdf",
+      "run": 1,
+      "fields": {
+        "holder_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "postal_code": "55134",
+        "city": "ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "2 21849307-02 5"
+      },
+      "expected": {
+        "holder_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "postal_code": "55134",
+        "city": "ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "2 21849307-02 5"
+      },
+      "correct": {
+        "holder_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "confidence": {
+        "holder_name": "high",
+        "street": "high",
+        "postal_code": "high",
+        "city": "medium",
+        "supply_number": "high"
+      },
+      "warnings": [
+        "Η διεύθυνση παροχής αναφέρει μόνο την περιφερειακή ενότητα (ΘΕΣΣΑΛΟΝΙΚΗΣ)· η πόλη ΚΑΛΑΜΑΡΙΑ προκύπτει από τον ίδιο ΤΚ και από το «ΔΗΜΟΣ ΚΑΛΑΜΑΡΙΑΣ» στις δημοτικές χρεώσεις.",
+        "Η διεύθυνση παροχής και αλληλογραφίας ταυτίζονται."
+      ],
+      "latency_ms": 3114,
+      "tokens": {
+        "input": 4464,
+        "output": 414,
+        "thinking_included_in_output": 0
+      },
+      "cost_usd": 0.005227,
+      "cost_eur": 0.004811,
+      "cost_calculation": "4464 in × $0.8/1M = $0.003571; 414 out × $4/1M = $0.001656; σύνολο $0.005227 ÷ 1.0865 $/€ = €0.004811",
+      "price_source": "https://console.groq.com/docs/model/qwen/qwen3.8-27b"
+    }
+  ]
+}
