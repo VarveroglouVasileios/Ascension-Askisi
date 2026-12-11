@@ -2,7 +2,6 @@ import type { ExtractedField, FormField, ModelOutput } from './schema.js';
 import { FORM_FIELDS } from './schema.js';
 
 export interface FieldResult extends ExtractedField {
-  /** Προειδοποιήσεις από τους δικούς μας ελέγχους (όχι από το μοντέλο). */
   warnings: string[];
 }
 
@@ -12,7 +11,7 @@ const GREEK_ACCENTS: Record<string, string> = {
   Ά: 'Α', Έ: 'Ε', Ή: 'Η', Ί: 'Ι', Ϊ: 'Ι', Ό: 'Ο', Ύ: 'Υ', Ϋ: 'Υ', Ώ: 'Ω',
 };
 
-/** Κεφαλαία, χωρίς τόνους, ένα κενό ανάμεσα στις λέξεις. Έτσι γράφουν οι πάροχοι και ο ΔΕΔΔΗΕ. */
+/** Κεφαλαία χωρίς τόνους, όπως τυπώνουν οι πάροχοι. */
 export function cleanText(s: string): string {
   return s
     .normalize('NFC')
@@ -23,10 +22,7 @@ export function cleanText(s: string): string {
     .trim();
 }
 
-/**
- * Αριθμός παροχής ΔΕΔΔΗΕ: 1 ψηφίο περιοχής + 8 ψηφία + 2 ψηφία (+ 1 ψηφίο ελέγχου, που δεν το τυπώνουν όλοι).
- * Επιστρέφει την κανονική μορφή "1 00527419-03 6" ή null αν δεν ταιριάζει.
- */
+/** ΔΕΔΔΗΕ: περιοχή + 8 + 2 ψηφία (+ ψηφίο ελέγχου, που δεν τυπώνουν όλοι) → "1 00527419-03 6". */
 export function normalizeSupplyNumber(raw: string): { value: string | null; hasCheckDigit: boolean } {
   const digits = raw.replace(/\D/g, '');
   if (digits.length !== 11 && digits.length !== 12) return { value: null, hasCheckDigit: false };
@@ -37,7 +33,6 @@ export function normalizeSupplyNumber(raw: string): { value: string | null; hasC
     : { value: base, hasCheckDigit: false };
 }
 
-/** ΤΚ: 5 ψηφία, ελληνικό εύρος 10xxx–85xxx. */
 export function normalizePostalCode(raw: string): string | null {
   const digits = raw.replace(/\D/g, '');
   if (digits.length !== 5) return null;

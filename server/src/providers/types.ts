@@ -6,7 +6,6 @@ export interface PreparedFile {
 }
 
 export interface ProviderResult {
-  /** Το JSON που επέστρεψε το μοντέλο (χωρίς έλεγχο ακόμα). */
   json: unknown;
   usage: Usage;
   model: string;
@@ -19,12 +18,11 @@ export interface Provider {
   extract(file: PreparedFile, signal: AbortSignal): Promise<ProviderResult>;
 }
 
-/** Σφάλμα που αξίζει retry/fallback (timeout, 429, 5xx). */
+/** Σφάλμα που αξίζει retry ή fallback (429, 5xx, άκυρο JSON). */
 export class RetryableError extends Error {
   constructor(
     message: string,
     public readonly status?: number,
-    /** Πόσο ζητάει ο πάροχος να περιμένουμε (429), αν το λέει. */
     public readonly retryAfterMs?: number,
   ) {
     super(message);
@@ -48,7 +46,6 @@ export async function httpError(res: Response, provider: string): Promise<Error>
   const body = (await res.text()).slice(0, 500);
   const msg = `${provider} HTTP ${res.status}: ${body}`;
   if (res.status !== 429 && res.status < 500) return new Error(msg);
-  // Header retry-after (δευτ.) ή κείμενο τύπου "try again in 41.27s" (Groq).
   const header = Number(res.headers.get('retry-after'));
   const inText = /try again in ([\d.]+)s/i.exec(body)?.[1];
   const seconds = Number.isFinite(header) && header > 0 ? header : inText ? Number(inText) : undefined;

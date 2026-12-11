@@ -1,11 +1,6 @@
 /**
- * Τρέχει την ίδια ροή εξαγωγής με την εφαρμογή πάνω στα samples/*.pdf|jpg|png,
- * συγκρίνει με το samples/expected.json και γράφει results/<provider>__<model>.json.
- *
- *   npm run eval                    # τον πάροχο του LLM_PROVIDER
- *   npm run eval -- --provider all  # gemini, groq, anthropic: όποιον έχει κλειδί
- *   npm run eval -- --provider groq
- *   npm run eval -- --runs 3        # 3 επαναλήψεις ανά αρχείο (σταθερότητα/χρόνος)
+ * Τρέχει τη ροή εξαγωγής στα samples/, συγκρίνει με το samples/expected.json
+ * και γράφει results/<provider>__<model>.json. Χρήση: βλ. README.
  */
 import 'dotenv/config';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
@@ -25,7 +20,7 @@ const runs = Number(argVal('runs') ?? 1);
 
 type Expected = Record<string, Record<string, unknown>>;
 
-/** Σύγκριση μετά την ίδια κανονικοποίηση που κάνει η εφαρμογή (κεφαλαία, τόνοι, κενά, μορφή παροχής). */
+/** Σύγκριση μετά την ίδια κανονικοποίηση με την εφαρμογή. */
 function canon(field: FormField, v: string | null): string | null {
   if (v === null) return null;
   if (field === 'supply_number') return normalizeSupplyNumber(v).value?.replace(/\D/g, '') ?? cleanText(v);

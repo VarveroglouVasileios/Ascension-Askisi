@@ -2,40 +2,46 @@ import sharp from 'sharp';
 import { outputJsonSchema, SYSTEM_PROMPT, USER_PROMPT } from '../schema.js';
 import { httpError, type PreparedFile, type Provider, type ProviderResult, toJsonSchema } from './types.js';
 
-/**
- * Το Qwen 3.8 27B στο Groq δέχεται έως 3 εικόνες ανά αίτημα και καμία PDF. Κάθε εικόνα = 2.048 tokens.
- * Προεπιλογή 2 σελίδες: τα στοιχεία της φόρμας είναι στις 2 πρώτες σελίδες των ελληνικών λογαριασμών,
- * και 3 σελίδες (~7.000 tokens) δεν χωράνε στο όριο 7.000 tokens/λεπτό του δωρεάν πλάνου.
- */
+// Το Groq δέχεται μόνο εικόνες (έως 3, 2.048 tokens η καθεμία). Προεπιλογή 2 σελίδες: εκεί είναι
+// τα στοιχεία της φόρμας, και 3 σελίδες δεν χωράνε στο δωρεάν όριο των 7.000 tokens/λεπτό.
 const MAX_IMAGES = Math.min(3, Math.max(1, Number(process.env.GROQ_MAX_PAGES || 2)));
 const MAX_EDGE = 2000;
 
-/** PDF → εικόνες JPEG, μία ανά σελίδα (έως 3). Οι εικόνες περνάνε όπως είναι. */
 export async function toImages(file: PreparedFile): Promise<{ images: string[]; skippedPages: number }> {
   if (file.mimeType !== 'application/pdf') return { images: [file.base64], skippedPages: 0 };
 
-  // Φορτώνεται μόνο όταν χρειάζεται (Groq + PDF): οι άλλοι πάροχοι δεν εξαρτώνται από το mupdf.
-  const mupdf = await import('mupdf');
+  // Lazy import: μόνο το Groq με PDF χρειάζεται rendering.
+  const { getDocument, VerbosityLevel } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const { createCanvas } = await import('@napi-rs/canvas');
 
-  const doc = mupdf.Document.openDocument(Buffer.from(file.base64, 'base64'), 'application/pdf');
-  const pages = doc.countPages();
-  const images: string[] = [];
-  for (let i = 0; i < Math.min(pages, MAX_IMAGES); i++) {
-    const page = doc.loadPage(i);
-    const [x0, y0, x1, y1] = page.getBounds();
-    // Κλίμακα ώστε η μεγάλη πλευρά να βγει ~2000px (≈170 dpi σε A4): διαβάζονται τα μικρά ψηφία.
-    const scale = MAX_EDGE / Math.max(x1 - x0, y1 - y0);
-    const png = page.toPixmap(mupdf.Matrix.scale(scale, scale), mupdf.ColorSpace.DeviceRGB, false, true).asPNG();
-    const jpeg = await sharp(Buffer.from(png)).jpeg({ quality: 85 }).toBuffer();
-    images.push(jpeg.toString('base64'));
+  const task = getDocument({
+    data: new Uint8Array(Buffer.from(file.base64, 'base64')),
+    disableFontFace: true,
+    verbosity: VerbosityLevel.ERRORS,
+  });
+  try {
+    const doc = await task.promise;
+    const images: string[] = [];
+    for (let i = 1; i <= Math.min(doc.numPages, MAX_IMAGES); i++) {
+      const page = await doc.getPage(i);
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: MAX_EDGE / Math.max(base.width, base.height) });
+      const canvas = createCanvas(Math.round(viewport.width), Math.round(viewport.height));
+      await page.render({
+        canvas: canvas as unknown as HTMLCanvasElement,
+        canvasContext: canvas.getContext('2d') as unknown as CanvasRenderingContext2D,
+        viewport,
+      }).promise;
+      const jpeg = await sharp(canvas.toBuffer('image/png')).jpeg({ quality: 85 }).toBuffer();
+      images.push(jpeg.toString('base64'));
+    }
+    return { images, skippedPages: Math.max(0, doc.numPages - MAX_IMAGES) };
+  } finally {
+    await task.destroy();
   }
-  return { images, skippedPages: Math.max(0, pages - MAX_IMAGES) };
 }
 
-/**
- * Qwen 3.8 27B στο Groq (OpenAI-compatible API). Κύριο πλεονέκτημα: ταχύτητα.
- * Thinking κλειστό εξ ορισμού (reasoning_effort=none): η εργασία είναι ανάγνωση, όχι συλλογισμός.
- */
+/** Qwen 3.8 27B στο Groq. Thinking κλειστό εξ ορισμού: η εργασία είναι ανάγνωση, όχι συλλογισμός. */
 export function groqProvider(): Provider {
   const model = process.env.GROQ_MODEL || 'qwen/qwen3.8-27b';
   return {
@@ -85,8 +91,7 @@ export function groqProvider(): Provider {
         json: JSON.parse(text),
         usage: {
           inputTokens: data.usage.prompt_tokens,
-          // Στο Groq τα reasoning tokens περιλαμβάνονται ήδη στα completion_tokens.
-          outputTokens: data.usage.completion_tokens,
+          outputTokens: data.usage.completion_tokens, // περιλαμβάνει ήδη τα reasoning tokens
           thinkingTokens: data.usage.completion_tokens_details?.reasoning_tokens ?? 0,
         },
         model,

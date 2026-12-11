@@ -68,7 +68,7 @@ async function handleFile(file: File | undefined) {
     for (const { key } of FIELDS) form[key] = data.form[key].value ?? '';
     status.value = 'ready';
   } catch (e) {
-    // Αν το μοντέλο αποτύχει, ο χρήστης δεν μένει κολλημένος: συμπληρώνει με το χέρι.
+    // Αν αποτύχει το μοντέλο, ο χρήστης συμπληρώνει με το χέρι.
     error.value = (e as Error).message;
     status.value = 'ready';
   }
@@ -82,7 +82,7 @@ function onDrop(e: DragEvent) {
 function confidenceOf(key: Field): Confidence | null {
   const f = result.value?.form[key];
   if (!f) return null;
-  return form[key] === (f.value ?? '') ? f.confidence : null; // αν ο χρήστης το άλλαξε, δεν δείχνουμε πια βεβαιότητα μοντέλου
+  return form[key] === (f.value ?? '') ? f.confidence : null; // μετά από διόρθωση δεν ισχύει πια
 }
 
 async function submit() {

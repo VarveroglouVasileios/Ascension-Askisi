@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-/** Τα πεδία της φόρμας σύμβασης. */
 export const FORM_FIELDS = ['holder_name', 'street', 'postal_code', 'city', 'supply_number'] as const;
 export type FormField = (typeof FORM_FIELDS)[number];
 
@@ -14,13 +13,11 @@ export const FIELD_LABELS: Record<FormField, string> = {
 
 const fieldSchema = z.object({
   value: z.string().nullable(),
-  /** Η ετικέτα/το σημείο του λογαριασμού απ' όπου βγήκε η τιμή, όπως είναι τυπωμένο. */
   evidence: z.string().nullable(),
   confidence: z.enum(['high', 'medium', 'low']),
 });
 export type ExtractedField = z.infer<typeof fieldSchema>;
 
-/** Αυτό που πρέπει να επιστρέψει το μοντέλο. Το ελέγχουμε με zod πριν το εμπιστευτούμε. */
 export const modelOutputSchema = z.object({
   is_greek_electricity_bill: z.boolean(),
   provider_name: z.string().nullable(),
@@ -35,10 +32,7 @@ export const modelOutputSchema = z.object({
 });
 export type ModelOutput = z.infer<typeof modelOutputSchema>;
 
-/**
- * Το ίδιο σχήμα σε JSON Schema, για structured output.
- * Το κρατάμε απλό (χωρίς anyOf) ώστε να το δέχονται και Anthropic tools και Gemini responseSchema.
- */
+// Το ίδιο σχήμα για structured output. Χωρίς anyOf, ώστε να το δέχονται όλοι οι πάροχοι.
 const fieldJson = {
   type: 'object',
   properties: {

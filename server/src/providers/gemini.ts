@@ -15,10 +15,6 @@ function toGeminiSchema(node: unknown): unknown {
   return node;
 }
 
-/**
- * Gemini μέσω generateContent. Το PDF/η εικόνα πάει inline (base64, όριο ~20MB ανά αίτημα).
- * Η έξοδος είναι JSON με responseSchema.
- */
 export function geminiProvider(): Provider {
   const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   return {
@@ -69,8 +65,7 @@ export function geminiProvider(): Provider {
         json: JSON.parse(text),
         usage: {
           inputTokens: u.promptTokenCount ?? 0,
-          // Τα thinking tokens χρεώνονται ως output.
-          outputTokens: (u.candidatesTokenCount ?? 0) + thinking,
+          outputTokens: (u.candidatesTokenCount ?? 0) + thinking, // το thinking χρεώνεται ως output
           thinkingTokens: thinking,
         },
         model,

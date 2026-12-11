@@ -6,7 +6,7 @@ const MAX_IMAGE_EDGE = 2000;
 
 export class UserInputError extends Error {}
 
-/** Αναγνώριση τύπου από τα πρώτα bytes, όχι από την κατάληξη ή το Content-Type του browser. */
+/** Τύπος από τα πρώτα bytes, όχι από την κατάληξη ή το Content-Type. */
 export function sniffType(buf: Buffer): 'pdf' | 'jpeg' | 'png' | null {
   if (buf.subarray(0, 5).toString('latin1') === '%PDF-') return 'pdf';
   if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'jpeg';
@@ -14,11 +14,7 @@ export function sniffType(buf: Buffer): 'pdf' | 'jpeg' | 'png' | null {
   return null;
 }
 
-/**
- * PDF: πάει όπως είναι (και οι δύο πάροχοι διαβάζουν PDF απευθείας, κάθε σελίδα ως εικόνα).
- * Φωτογραφία: διόρθωση προσανατολισμού από EXIF και σμίκρυνση στα 2000px, για λιγότερα tokens
- * χωρίς να χαθεί η ανάγνωση των μικρών γραμμάτων.
- */
+// Οι φωτογραφίες μικραίνουν στα 2000px: λιγότερα tokens, ίδια αναγνωσιμότητα.
 export async function prepareFile(buf: Buffer): Promise<PreparedFile> {
   if (buf.length === 0) throw new UserInputError('Το αρχείο είναι κενό.');
   if (buf.length > MAX_UPLOAD_BYTES) throw new UserInputError('Το αρχείο είναι πάνω από 15MB.');

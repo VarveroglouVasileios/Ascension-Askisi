@@ -18,7 +18,7 @@ const pricing: PricingFile = JSON.parse(
 
 export interface Usage {
   inputTokens: number;
-  /** Tokens απάντησης, μαζί με τυχόν thinking tokens (χρεώνονται ως output). */
+  /** Μαζί με τα thinking tokens, που χρεώνονται ως output. */
   outputTokens: number;
   thinkingTokens?: number;
 }

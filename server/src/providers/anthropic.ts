@@ -3,10 +3,6 @@ import { httpError, type PreparedFile, type Provider, type ProviderResult, toJso
 
 const TOOL_NAME = 'fill_contract_form';
 
-/**
- * Claude μέσω Messages API. Το PDF πάει ως `document` (το μοντέλο βλέπει κάθε σελίδα ως εικόνα),
- * οι φωτογραφίες ως `image`. Η έξοδος είναι υποχρεωτικά κλήση εργαλείου με JSON schema.
- */
 export function anthropicProvider(): Provider {
   const model = process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5';
   return {
